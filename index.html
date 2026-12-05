@@ -1,279 +1,198 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kebron.dev | Web Developer & Creative Designer</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-deep: #130b2e;
-            --purple-mid: #2b1867;
-            --cyan-glow: #00f0ff;
-            --pink-glow: #ff4ecd;
-            --violet-glow: #8b5cf6;
-            --glass-bg: rgba(255, 255, 255, 0.08);
-            --glass-border: rgba(165, 243, 252, 0.35);
-            --text-white: #ffffff;
-            --text-soft: #e0e7ff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebron.dev | Web Developer & Creative Designer</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: linear-gradient(135deg, #1b0e42 0%, #2a196b 48%, #0d5c75 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+.bg-fx {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+.streak {
+    position: absolute; height: 3px; border-radius: 10px; transform: rotate(-35deg);
+    animation: glow 4s ease-in-out infinite alternate;
+}
+.s1 { width: 220px; top: 14%; left: 6%; background: linear-gradient(90deg, transparent, #00f0ff, #fff); box-shadow: 0 0 15px #00f0ff; }
+.s2 { width: 190px; top: 30%; right: 8%; background: linear-gradient(90deg, transparent, #ff4ecd, #fff); box-shadow: 0 0 15px #ff4ecd; }
+.sphere {
+    position: absolute; border-radius: 50%; animation: float 12s ease-in-out infinite alternate;
+}
+.sp1 { width: 110px; height: 110px; top: 10%; right: 6%; background: radial-gradient(circle at 30% 30%, #a5f3fc, #0284c7 55%, #1e1b4b 92%); }
+.sp2 { width: 140px; height: 140px; bottom: 10%; left: 5%; background: radial-gradient(circle at 30% 30%, #fbcfe8, #c026d3 55%, #1e1b4b 92%); animation-delay: -3s; }
+.sp3 { width: 70px; height: 70px; top: 55%; left: 12%; background: radial-gradient(circle at 30% 30%, #ddd6fe, #6d28d9 55%, #0f172a 92%); animation-delay: -5s; }
+.vec { position: absolute; opacity: 0.35; animation: float 9s ease-in-out infinite alternate; }
+.v1 { top: 20%; left: 8%; width: 48px; stroke: #00f0ff; }
+.v2 { bottom: 18%; right: 10%; width: 56px; stroke: #ff4ecd; }
+@keyframes float { 0% { transform: translateY(0); } 100% { transform: translateY(-22px); } }
+@keyframes glow { 0% { opacity: 0.4; } 100% { opacity: 0.95; } }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+nav, header, section, footer { position: relative; z-index: 2; }
+nav {
+    position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6%; background: rgba(19, 11, 46, 0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(165, 243, 252, 0.25);
+}
+.logo {
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; text-decoration: none;
+    background: linear-gradient(90deg, #fff, #00f0ff, #ff4ecd); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-cta {
+    padding: 0.45rem 1.1rem; border-radius: 50px; background: rgba(0, 240, 255, 0.15);
+    border: 1px solid #00f0ff; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 700;
+}
+.hero { padding: 3.5rem 5% 2rem; max-width: 880px; margin: 0 auto; }
+.glass-box {
+    background: rgba(255, 255, 255, 0.09); backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(165, 243, 252, 0.45); border-radius: 28px;
+    padding: 2.8rem 1.6rem; text-align: center; box-shadow: 0 20px 45px rgba(10, 5, 30, 0.5);
+}
+.badge {
+    display: inline-block; padding: 0.4rem 1.1rem; border-radius: 50px;
+    background: rgba(0, 240, 255, 0.16); border: 1px solid rgba(0, 240, 255, 0.5);
+    color: #a5f3fc; font-size: 0.85rem; font-weight: 700; margin-bottom: 1.2rem;
+}
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 5vw, 3.1rem);
+    font-weight: 700; line-height: 1.25; margin-bottom: 1rem;
+}
+.grad {
+    background: linear-gradient(90deg, #00f0ff, #ffffff, #ff4ecd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { color: #e0e7ff; font-size: 1rem; max-width: 580px; margin: 0 auto 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 
-        body {
-            background: linear-gradient(135deg, #1b0e42 0%, #2a196b 48%, #0d5c75 100%);
-            color: var(--text-white);
-            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
-            line-height: 1.65;
-            overflow-x: hidden;
-            min-height: 100vh;
-            position: relative;
-        }
+.glow-wrap {
+    position: relative; display: inline-flex; border-radius: 14px; padding: 3px; overflow: hidden;
+}
+.glow-wrap::before {
+    content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(transparent 70deg, #00f0ff 150deg, #fff 200deg, #ff4ecd 260deg, transparent 330deg);
+    opacity: 0; transition: 0.3s; animation: spin 2s linear infinite;
+}
+.glow-wrap:hover::before, .glow-wrap:active::before { opacity: 1; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
 
-        /* Geometric Mesh & Diagonal Light Beams */
-        .graphic-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-            background-image: 
-                radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-                linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 78, 205, 0.05) 1px, transparent 1px);
-            background-size: 40px 40px, 80px 80px, 80px 80px;
-        }
+.btn {
+    position: relative; z-index: 1; padding: 0.85rem 1.7rem; border-radius: 11px;
+    font-weight: 700; text-decoration: none; font-size: 0.95rem;
+}
+.btn-main { background: linear-gradient(135deg, #00f0ff, #7c3aed); color: #fff; }
+.btn-alt { background: rgba(19, 11, 46, 0.88); color: #fff; border: 1px solid rgba(165, 243, 252, 0.35); }
 
-        /* Central Tilted Pill Aura like the reference */
-        .center-aura {
-            position: absolute;
-            width: 520px;
-            height: 300px;
-            top: 12%;
-            left: 50%;
-            transform: translateX(-50%) rotate(-32deg);
-            background: linear-gradient(135deg, rgba(19, 11, 46, 0.85), rgba(0, 240, 255, 0.25));
-            border-radius: 160px;
-            filter: blur(8px);
-            box-shadow: 0 0 80px rgba(0, 240, 255, 0.25);
-        }
+.section { padding: 3rem 5%; max-width: 1100px; margin: 0 auto; }
+.sec-head { text-align: center; margin-bottom: 2.2rem; }
+.sec-head h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 0.4rem; }
+.sec-head p { color: #cbd5e1; font-size: 0.98rem; }
 
-        /* Glowing Diagonal Streaks */
-        .streak {
-            position: absolute;
-            height: 3px;
-            border-radius: 10px;
-            transform: rotate(-35deg);
-            opacity: 0.75;
-            animation: pulseStreak 5s ease-in-out infinite alternate;
-        }
-        .s1 {
-            width: 240px; top: 14%; left: 8%;
-            background: linear-gradient(90deg, transparent, #00f0ff, #ffffff);
-            box-shadow: 0 0 18px #00f0ff;
-        }
-        .s2 {
-            width: 200px; top: 28%; right: 12%;
-            background: linear-gradient(90deg, transparent, #ff4ecd, #ffffff);
-            box-shadow: 0 0 18px #ff4ecd;
-            animation-delay: -2s;
-        }
-        .s3 {
-            width: 260px; bottom: 22%; left: 18%;
-            background: linear-gradient(90deg, transparent, #ff4ecd, #00f0ff);
-            box-shadow: 0 0 18px #ff4ecd;
-            animation-delay: -3.5s;
-        }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1.4rem; }
+.card {
+    background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
+    border: 1px solid rgba(165, 243, 252, 0.3); border-radius: 22px; padding: 1.8rem; transition: 0.3s;
+}
+.card:hover { transform: translateY(-5px); border-color: #00f0ff; }
+.ico {
+    width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1.1rem;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(255, 78, 205, 0.25));
+    border: 1px solid rgba(165, 243, 252, 0.45); display: flex; align-items: center; justify-content: center;
+}
+.ico svg { width: 26px; height: 26px; stroke: #a5f3fc; fill: none; stroke-width: 2; }
+.card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 0.6rem; }
+.card p { color: #e0e7ff; font-size: 0.92rem; }
 
-        @keyframes pulseStreak {
-            0% { opacity: 0.45; transform: rotate(-35deg) translateX(0px); }
-            100% { opacity: 0.95; transform: rotate(-35deg) translateX(22px); }
-        }
+.cta-box {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 78, 205, 0.15));
+    backdrop-filter: blur(14px); border: 1.5px solid rgba(255, 78, 205, 0.45);
+    border-radius: 26px; padding: 2.8rem 1.5rem; text-align: center;
+}
+.cta-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; margin-bottom: 0.7rem; }
+.cta-box p { color: #e0e7ff; margin-bottom: 1.6rem; }
+footer {
+    text-align: center; padding: 1.8rem; color: #cbd5e1; font-size: 0.88rem;
+    border-top: 1px solid rgba(165, 243, 252, 0.2); margin-top: 2rem;
+}
+</style>
+</head>
+<body>
 
-        /* 3D Floating Spheres (Bubbles) */
-        .sphere {
-            position: absolute;
-            border-radius: 50%;
-            animation: float3d 13s ease-in-out infinite alternate;
-        }
-        .sp1 {
-            width: 115px; height: 115px; top: 10%; right: 7%;
-            background: radial-gradient(circle at 30% 30%, #a5f3fc, #0284c7 50%, #1e1b4b 92%);
-            box-shadow: inset -8px -8px 18px rgba(0,0,0,0.6), 0 10px 30px rgba(0, 240, 255, 0.3);
-        }
-        .sp2 {
-            width: 145px; height: 145px; bottom: 12%; left: 5%;
-            background: radial-gradient(circle at 30% 30%, #fbcfe8, #c026d3 50%, #1e1b4b 92%);
-            box-shadow: inset -10px -10px 22px rgba(0,0,0,0.65), 0 10px 30px rgba(255, 78, 205, 0.3);
-            animation-duration: 16s; animation-delay: -3s;
-        }
-        .sp3 {
-            width: 72px; height: 72px; top: 52%; left: 10%;
-            background: radial-gradient(circle at 30% 30%, #ddd6fe, #6d28d9 55%, #0f172a 92%);
-            box-shadow: inset -6px -6px 14px rgba(0,0,0,0.6), 0 8px 20px rgba(139, 92, 246, 0.35);
-            animation-duration: 11s; animation-delay: -5s;
-        }
-        .sp4 {
-            width: 90px; height: 90px; bottom: 25%; right: 10%;
-            background: radial-gradient(circle at 30% 30%, #bae6fd, #00f0ff 45%, #172554 92%);
-            box-shadow: inset -7px -7px 16px rgba(0,0,0,0.6), 0 8px 25px rgba(0, 240, 255, 0.3);
-            animation-duration: 14s; animation-delay: -2s;
-        }
+<div class="bg-fx">
+    <div class="streak s1"></div>
+    <div class="streak s2"></div>
+    <div class="sphere sp1"></div>
+    <div class="sphere sp2"></div>
+    <div class="sphere sp3"></div>
+    <svg class="vec v1" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+        <polygon points="12 2 22 12 12 22 2 12 12 2"></polygon>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+    </svg>
+    <svg class="vec v2" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+    </svg>
+</div>
 
-        /* Floating Vector Wireframe Graphics */
-        .vec-icon {
-            position: absolute;
-            opacity: 0.32;
-            animation: driftIcon 10s ease-in-out infinite alternate;
-        }
-        .vi1 { top: 22%; left: 6%; width: 54px; stroke: #00f0ff; }
-        .vi2 { top: 68%; right: 8%; width: 64px; stroke: #ff4ecd; animation-delay: -3s; }
-        .vi3 { bottom: 14%; left: 45%; width: 48px; stroke: #a5f3fc; animation-delay: -5s; }
+<nav>
+    <a href="#" class="logo">KEBRON.DEV</a>
+    <a href="https://t.me" target="_blank" class="nav-cta">Hire Me</a>
+</nav>
 
-        @keyframes float3d {
-            0% { transform: translateY(0px) translateX(0px) scale(1); }
-            50% { transform: translateY(-25px) translateX(15px) scale(1.05); }
-            100% { transform: translateY(15px) translateX(-12px) scale(0.96); }
-        }
-        @keyframes driftIcon {
-            0% { transform: translateY(0) rotate(-8deg); }
-            100% { transform: translateY(-18px) rotate(8deg); }
-        }
+<header class="hero">
+    <div class="glass-box">
+        <div class="badge">✨ Available for Freelance Projects</div>
+        <h1>Modern Web Design &amp; <span class="grad">Creative Digital Art</span></h1>
+        <p>I build fast, responsive websites, eye-catching graphic designs, and smart Telegram bots to elevate your brand.</p>
+        <div class="btns">
+            <div class="glow-wrap">
+                <a href="https://t.me" target="_blank" class="btn btn-main">Chat on Telegram</a>
+            </div>
+            <div class="glow-wrap">
+                <a href="#services" class="btn btn-alt">Explore Services</a>
+            </div>
+        </div>
+    </div>
+</header>
 
-        /* Main Layers */
-        nav, header, section, footer {
-            position: relative;
-            z-index: 2;
-        }
+<section id="services" class="section">
+    <div class="sec-head">
+        <h2>My <span class="grad">Services</span></h2>
+        <p>High-quality digital solutions crafted with precision and style</p>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+            <h3>Web Development</h3>
+            <p>Responsive, blazing-fast personal and business websites designed to look stunning on every screen.</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><circle cx="11" cy="11" r="2"></circle></svg></div>
+            <h3>Graphic Design &amp; Art</h3>
+            <p>Custom logos, vector illustrations, social media posters, and clean visual branding.</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg></div>
+            <h3>Telegram Bots</h3>
+            <p>Automated, intelligent Telegram bots built to streamline your workflow and engage users 24/7.</p>
+        </div>
+        <div class="card">
+            <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <h3>Web Applications</h3>
+            <p>Interactive online tools, booking systems, and custom web apps tailored to your exact needs.</p>
+        </div>
+    </div>
+</section>
 
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 6%;
-            background: rgba(19, 11, 46, 0.78);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(165, 243, 252, 0.25);
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.55rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-decoration: none;
-            background: linear-gradient(90deg, #ffffff, #00f0ff, #ff4ecd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            border: 1px solid rgba(0, 240, 255, 0.5);
-            padding: 0.45rem 1.05rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: 0.3s;
-            font-family: inherit;
-            backdrop-filter: blur(8px);
-        }
-
-        .lang-btn:hover {
-            background: #00f0ff;
-            color: #130b2e;
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
-        }
-
-        /* Hero Glass Frame inspired by Reference Image */
-        .hero {
-            padding: 3.8rem 5% 2.5rem;
-            max-width: 920px;
-            margin: 0 auto;
-        }
-
-        .hero-glass-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1.5px solid rgba(165, 243, 252, 0.45);
-            border-radius: 32px;
-            padding: 3rem 2rem;
-            text-align: center;
-            box-shadow: 
-                0 20px 50px rgba(10, 5, 30, 0.55),
-                inset 0 0 25px rgba(0, 240, 255, 0.15);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.42rem 1.15rem;
-            border-radius: 50px;
-            background: rgba(0, 240, 255, 0.14);
-            border: 1px solid rgba(0, 240, 255, 0.45);
-            color: #a5f3fc;
-            font-size: 0.88rem;
-            font-weight: 700;
-            margin-bottom: 1.3rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(1.85rem, 4.6vw, 3rem);
-            font-weight: 800;
-            line-height: 1.3;
-            margin-bottom: 0.65rem;
-            color: #ffffff;
-            text-shadow: 0 4px 16px rgba(15, 10, 40, 0.6);
-        }
-
-        .hero-en-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(1.15rem, 2.8vw, 1.7rem);
-            font-weight: 700;
-            background: linear-gradient(90deg, #00f0ff, #ffffff, #ff4ecd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1.1rem;
-        }
-
-        .hero p {
-            color: var(--text-soft);
-            font-size: 1.02rem;
-            max-width: 640px;
-            margin: 0 auto 0.5rem;
-        }
-
-        .hero p.en-desc {
-            color: #cbd5e1;
-            font-size: 0.94rem;
-            margin-bottom: 2rem;
-        }
-
-        /* Rotating Neon Border Buttons */
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-        }
-
-        .glow-wrap {
-            position: relative;
-            display: inline-flex;
-            border-radius: 15px;
-            padding: 3px;
-            overflow: hidden;
+<section class="section">
+    <div class="cta-box">
