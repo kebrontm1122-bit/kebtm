@@ -20,7 +20,6 @@
                 radial-gradient(circle at 85% 75%, rgba(255, 183, 3, 0.14), transparent 45%);
         }
 
-        /* 3D Floating Bubbles Background */
         .bubbles-bg {
             position: fixed; inset: 0; z-index: 0;
             pointer-events: none; overflow: hidden;
@@ -43,13 +42,12 @@
             100% { transform: translateY(15px) translateX(-15px) scale(0.96); }
         }
 
-        /* Content Layer above Bubbles */
         nav, header, section, footer { position: relative; z-index: 2; }
 
         nav {
             position: sticky; top: 0; z-index: 100;
             display: flex; justify-content: space-between; align-items: center;
-            padding: 1rem 6%; background: rgba(9, 8, 7, 0.85);
+            padding: 1rem 6%; background: rgba(9, 8, 7, 0.88);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 107, 0, 0.25);
         }
@@ -86,7 +84,6 @@
         .hero p { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 2.2rem; }
         .cta-group { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 
-        /* Rotating Light Border Buttons */
         .glow-wrap {
             position: relative; display: inline-flex; border-radius: 14px;
             padding: 3px; overflow: hidden; transition: transform 0.2s;
@@ -114,7 +111,7 @@
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
         .card {
-            background: rgba(18, 16, 14, 0.72); backdrop-filter: blur(12px);
+            background: rgba(18, 16, 14, 0.78); backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 107, 0, 0.28);
             border-radius: 20px; padding: 2rem; transition: 0.3s;
         }
@@ -140,7 +137,7 @@
         footer {
             text-align: center; padding: 2rem; color: #94a3b8; font-size: 0.9rem;
             border-top: 1px solid rgba(255, 107, 0, 0.22); margin-top: 2rem;
-            background: rgba(9, 8, 7, 0.8);
+            background: rgba(9, 8, 7, 0.85);
         }
     </style>
 </head>
@@ -190,3 +187,5 @@
                 <div class="icon-box">
                     <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                 </div>
+                <h3 data-am="ዌብ ዲቨሎፕመንት (Web Design)" data-en="Web Development & Design">ዌብ ዲቨሎፕመንት (Web Design)</h3>
+                <p data-am="ለስልክ እና ለኮምፒውተር የሚመቹ፣ ፈጣን እና ዘመናዊ የድርጅት ወይም የግል ዌብሳይቶችን እንሰራለን።"
