@@ -19,136 +19,316 @@
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
             font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
-            overflow-x: hidden;
             line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 35%),
+                radial-gradient(circle at 85% 60%, rgba(168, 85, 247, 0.15), transparent 35%);
         }
-        .bg-glow {
-            position: fixed; width: 450px; height: 450px; border-radius: 50%;
-            filter: blur(130px); z-index: -1; opacity: 0.45;
-            animation: float 10s infinite alternate ease-in-out;
-        }
-        .glow-1 { top: -100px; left: -100px; background: var(--primary); }
-        .glow-2 { bottom: -100px; right: -100px; background: var(--secondary); animation-delay: 3s; }
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 60px) scale(1.1); }
-        }
+
+        /* Navbar */
         nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; position: sticky; top: 0;
-            background: rgba(9, 13, 22, 0.75); backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border-glass); z-index: 100;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 6%;
+            background: rgba(9, 13, 22, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
         }
+
         .logo {
-            font-size: 1.6rem; font-weight: 800;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
             background: linear-gradient(90deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
         }
-        .nav-links { display: flex; gap: 30px; list-style: none; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
         .hero {
-            min-height: 85vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center; padding: 40px 8%;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 6% 2rem;
         }
+
         .badge {
-            background: rgba(56, 189, 248, 0.12); color: var(--primary);
-            border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 18px;
-            border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
         }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.2; margin-bottom: 20px; max-width: 850px; }
-        .gradient-text {
-            background: linear-gradient(135deg, #38bdf8, #a855f7, #f43f5e);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            max-width: 800px;
         }
-        .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 35px; }
-        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
-        .btn { padding: 14px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: 0.3s ease; cursor: pointer; border: none; font-size: 1rem; }
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 10px 25px rgba(168, 85, 247, 0.35); }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.5); }
-        .btn-outline { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-glass); backdrop-filter: blur(10px); }
-        .section { padding: 80px 8%; }
-        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
-        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 50px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2.2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Services Section */
+        .section {
+            padding: 4rem 6%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
         .card {
-            background: var(--card-bg); border: 1px solid var(--border-glass);
-            border-radius: 20px; padding: 35px 28px; backdrop-filter: blur(12px); transition: 0.35s ease;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
         }
-        .card:hover { transform: translateY(-8px); border-color: rgba(56, 189, 248, 0.5); background: rgba(255, 255, 255, 0.07); }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
         .icon-box {
-            width: 55px; height: 55px; border-radius: 14px;
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
-            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--primary); margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.4rem;
         }
-        .card h3 { font-size: 1.35rem; margin-bottom: 12px; }
-        .card p { color: var(--text-muted); font-size: 0.98rem; }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Contact Box */
         .contact-box {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.12));
-            border: 1px solid var(--border-glass); border-radius: 24px; padding: 50px 30px; text-align: center; max-width: 800px; margin: 0 auto;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 2rem;
         }
-        footer { text-align: center; padding: 30px; color: var(--text-muted); border-top: 1px solid var(--border-glass); font-size: 0.9rem; }
-        @media (max-width: 600px) { .nav-links { display: none; } }
+
+        .contact-box h2 {
+            font-size: 1.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 1.8rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 6%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-glass);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="bg-glow glow-1"></div>
-    <div class="bg-glow glow-2"></div>
+
     <nav>
-        <div class="logo">KEBRON.DEV</div>
+        <a href="#" class="logo">KEBRON.DEV</a>
         <ul class="nav-links">
-            <li><a href="#home">መግቢያ</a></li>
             <li><a href="#services">አገልግሎቶች</a></li>
-            <li><a href="#contact">ያግኙኝ</a></li>
+            <li><a href="#contact">ያግኙን</a></li>
         </ul>
     </nav>
-    <section class="hero" id="home">
-        <span class="badge">✨ ዘመናዊ ዲጂታል መፍትሄዎች</span>
-        <h1>ለንግድዎ ዘመናዊ <span class="gradient-text">ዌብሳይት እና ዲዛይን</span> እንገነባለን</h1>
-        <p>በፈጣን ቴክኖሎጂ እና በ AI የታገዙ፣ ዓይን የሚስቡ ዌብሳይቶችን፣ ግራፊክ ዲዛይን እና ቪዲዮ ኤዲቲንግ አገልግሎቶችን በተመጣጣኝ ዋጋ ያግኙ።</p>
-        <div class="btn-group">
-            <a href="#contact" class="btn btn-primary">ሥራ ለማሰራት ያናግሩኝ</a>
-            <a href="#services" class="btn btn-outline">አገልግሎቶችን ይመልከቱ</a>
+
+    <header class="hero">
+        <div class="badge">
+            <i class="fa-solid fa-sparkles"></i> ለሥራ ዝግጁ ነኝ
         </div>
-    </section>
-    <section class="section" id="services">
-        <h2 class="section-title">የምንሰጣቸው አገልግሎቶች</h2>
-        <p class="section-subtitle">ድርጅትዎን ወደ ቀጣዩ ደረጃ የሚያሸጋግሩ ጥራት ያላቸው ሥራዎች</p>
+        <h1>ዘመናዊ ዌብሳይቶችን እና <span>ማራኪ ዲዛይኖችን</span> እንገነባለን</h1>
+        <p>ድርጅትዎን ወይም የግል ብራንድዎን ወደ ቀጣይ ደረጃ የሚያሸጋግሩ ጥራት ያላቸው ዲጂታል ሥራዎችን በፍጥነት እናቀርባለን።</p>
+        <div class="cta-group">
+            <a href="https://t.me" target="_blank" class="btn btn-primary">
+                <i class="fa-brands fa-telegram"></i> በቴሌግራም ያናግሩኝ
+            </a>
+            <a href="#services" class="btn btn-outline">
+                <i class="fa-solid fa-layer-group"></i> አገልግሎቶችን ይመልከቱ
+            </a>
+        </div>
+    </header>
+
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>የምንሰጣቸው አገልግሎቶች</h2>
+            <p>ድርጅትዎን ወደ ቀጣይ ደረጃ የሚያሸጋግሩ ጥራት ያላቸው ሥራዎች</p>
+        </div>
+
         <div class="grid">
             <div class="card">
-                <div class="icon-box"><i class="fas fa-code"></i></div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-code"></i>
+                </div>
                 <h3>ዌብ ዲቨሎፕመንት (Web Design)</h3>
                 <p>ለስልክ እና ለኮምፒውተር የሚመቹ፣ ፈጣን እና ዘመናዊ የድርጅት ወይም የግል ዌብሳይቶችን እንሰራለን።</p>
             </div>
+
             <div class="card">
-                <div class="icon-box"><i class="fas fa-pen-nib"></i></div>
+                <div class="icon-box">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
                 <h3>ስዕል እና ግራፊክ ዲዛይን</h3>
                 <p>ለድርጅትዎ የሚሆን ልዩ ሎጎ (Logo)፣ ፖስተሮች እና ማራኪ የዲጂታል ስዕሎችን እናዘጋጃለን።</p>
             </div>
+
             <div class="card">
-                <div class="icon-box"><i class="fas fa-video"></i></div>
-                <h3>ቪዲዮ እና ፎቶ ኤዲቲንግ</h3>
-                <p>ለTikTok፣ YouTube እና ለማስታወቂያ የሚሆኑ ቪዲዮዎችን እና ፎቶዎችን በጥራት እናቀናብራለን።</p>
+                <div class="icon-box">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <h3>ቴሌግራም ቦት (Telegram Bots)</h3>
+                <p>ሥራዎን የሚያቀላጥፉ ዘመናዊ እና አውቶማቲክ የቴሌግራም ቦቶችን በፍጥነት እንገነባለን።</p>
             </div>
         </div>
     </section>
-    <section class="section" id="contact">
+
+    <section id="contact" class="section">
         <div class="contact-box">
-            <h2 class="section-title">አብረን እንስራ!</h2>
-            <p style="color: var(--text-muted); margin-bottom: 25px;">ዌብሳይት ወይም ዲዛይን ማሰራት ይፈልጋሉ? አሁኑኑ መልዕክት ይላኩልኝ።</p>
-            <button onclick="sayHello()" class="btn btn-primary"><i class="fab fa-telegram-plane"></i> በቴሌግራም ያግኙኝ</button>
-        </div>
-    </section>
-    <footer>© 2026 Kebron Creative Studio. ሁሉም መብቶች የተጠበቁ ናቸው።</footer>
-    <script>
-        function sayHello() {
-            alert("እንኳን ደህና መጡ! በቴሌግራም @YourUsername ብለው መልዕክት መላክ ይችላሉ።");
-        }
-    </script>
-</body>
-</html>
+            <h2>አብረን እንስራ!</h2>
+            <p>አዲስ ዌብሳይት፣ ሎጎ ወይም ቴሌግራም ቦት ማሰራት ይፈልጋሉ? አሁኑኑ በቴሌግራም መልዕክት ይላኩልኝ።</p>
