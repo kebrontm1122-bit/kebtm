@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebron | Web Developer & Creative Designer</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+            --accent: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        .bg-glow {
+            position: fixed; width: 450px; height: 450px; border-radius: 50%;
+            filter: blur(130px); z-index: -1; opacity: 0.45;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+        .glow-1 { top: -100px; left: -100px; background: var(--primary); }
+        .glow-2 { bottom: -100px; right: -100px; background: var(--secondary); animation-delay: 3s; }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.1); }
+        }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; position: sticky; top: 0;
+            background: rgba(9, 13, 22, 0.75); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-glass); z-index: 100;
+        }
+        .logo {
+            font-size: 1.6rem; font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .hero {
+            min-height: 85vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 40px 8%;
+        }
+        .badge {
+            background: rgba(56, 189, 248, 0.12); color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 18px;
+            border-radius: 50px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.2; margin-bottom: 20px; max-width: 850px; }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #a855f7, #f43f5e);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--text-muted); font-size: 1.15rem; max-width: 620px; margin-bottom: 35px; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 14px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: 0.3s ease; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; box-shadow: 0 10px 25px rgba(168, 85, 247, 0.35); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(56, 189, 248, 0.5); }
+        .btn-outline { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-glass); backdrop-filter: blur(10px); }
+        .section { padding: 80px 8%; }
+        .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 50px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 35px 28px; backdrop-filter: blur(12px); transition: 0.35s ease;
+        }
+        .card:hover { transform: translateY(-8px); border-color: rgba(56, 189, 248, 0.5); background: rgba(255, 255, 255, 0.07); }
+        .icon-box {
+            width: 55px; height: 55px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--primary); margin-bottom: 20px;
+        }
+        .card h3 { font-size: 1.35rem; margin-bottom: 12px; }
+        .card p { color: var(--text-muted); font-size: 0.98rem; }
+        .contact-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.12));
+            border: 1px solid var(--border-glass); border-radius: 24px; padding: 50px 30px; text-align: center; max-width: 800px; margin: 0 auto;
+        }
+        footer { text-align: center; padding: 30px; color: var(--text-muted); border-top: 1px solid var(--border-glass); font-size: 0.9rem; }
+        @media (max-width: 600px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <nav>
+        <div class="logo">KEBRON.DEV</div>
+        <ul class="nav-links">
+            <li><a href="#home">መግቢያ</a></li>
+            <li><a href="#services">አገልግሎቶች</a></li>
+            <li><a href="#contact">ያግኙኝ</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <span class="badge">✨ ዘመናዊ ዲጂታል መፍትሄዎች</span>
+        <h1>ለንግድዎ ዘመናዊ <span class="gradient-text">ዌብሳይት እና ዲዛይን</span> እንገነባለን</h1>
+        <p>በፈጣን ቴክኖሎጂ እና በ AI የታገዙ፣ ዓይን የሚስቡ ዌብሳይቶችን፣ ግራፊክ ዲዛይን እና ቪዲዮ ኤዲቲንግ አገልግሎቶችን በተመጣጣኝ ዋጋ ያግኙ።</p>
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-primary">ሥራ ለማሰራት ያናግሩኝ</a>
+            <a href="#services" class="btn btn-outline">አገልግሎቶችን ይመልከቱ</a>
+        </div>
+    </section>
+    <section class="section" id="services">
+        <h2 class="section-title">የምንሰጣቸው አገልግሎቶች</h2>
+        <p class="section-subtitle">ድርጅትዎን ወደ ቀጣዩ ደረጃ የሚያሸጋግሩ ጥራት ያላቸው ሥራዎች</p>
+        <div class="grid">
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-code"></i></div>
+                <h3>ዌብ ዲቨሎፕመንት (Web Design)</h3>
+                <p>ለስልክ እና ለኮምፒውተር የሚመቹ፣ ፈጣን እና ዘመናዊ የድርጅት ወይም የግል ዌብሳይቶችን እንሰራለን።</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-pen-nib"></i></div>
+                <h3>ስዕል እና ግራፊክ ዲዛይን</h3>
+                <p>ለድርጅትዎ የሚሆን ልዩ ሎጎ (Logo)፣ ፖስተሮች እና ማራኪ የዲጂታል ስዕሎችን እናዘጋጃለን።</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fas fa-video"></i></div>
+                <h3>ቪዲዮ እና ፎቶ ኤዲቲንግ</h3>
+                <p>ለTikTok፣ YouTube እና ለማስታወቂያ የሚሆኑ ቪዲዮዎችን እና ፎቶዎችን በጥራት እናቀናብራለን።</p>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="contact">
+        <div class="contact-box">
+            <h2 class="section-title">አብረን እንስራ!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">ዌብሳይት ወይም ዲዛይን ማሰራት ይፈልጋሉ? አሁኑኑ መልዕክት ይላኩልኝ።</p>
+            <button onclick="sayHello()" class="btn btn-primary"><i class="fab fa-telegram-plane"></i> በቴሌግራም ያግኙኝ</button>
+        </div>
+    </section>
+    <footer>© 2026 Kebron Creative Studio. ሁሉም መብቶች የተጠበቁ ናቸው።</footer>
+    <script>
+        function sayHello() {
+            alert("እንኳን ደህና መጡ! በቴሌግራም @YourUsername ብለው መልዕክት መላክ ይችላሉ።");
+        }
+    </script>
+</body>
+</html>
