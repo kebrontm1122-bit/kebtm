@@ -10,8 +10,8 @@
     <style>
         :root {
             --bg-dark: #0a0908;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --border-glass: rgba(255, 140, 0, 0.18);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 140, 0, 0.25);
             --orange-main: #ff6b00;
             --orange-light: #ffb703;
             --white-pure: #ffffff;
@@ -32,12 +32,12 @@
             font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
+            min-height: 100vh;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.18), transparent 40%),
-                radial-gradient(circle at 85% 65%, rgba(255, 255, 255, 0.08), transparent 40%);
+                radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 65%, rgba(255, 255, 255, 0.08), transparent 45%);
         }
 
-        /* Navbar */
         nav {
             position: sticky;
             top: 0;
@@ -46,7 +46,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 1.2rem 6%;
-            background: rgba(10, 9, 8, 0.85);
+            background: rgba(10, 9, 8, 0.9);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-glass);
         }
@@ -78,9 +78,8 @@
             color: var(--orange-main);
         }
 
-        /* Hero Section */
         .hero {
-            min-height: 85vh;
+            min-height: 82vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -95,8 +94,8 @@
             gap: 0.5rem;
             padding: 0.45rem 1.1rem;
             border-radius: 50px;
-            background: rgba(255, 107, 0, 0.12);
-            border: 1px solid rgba(255, 107, 0, 0.35);
+            background: rgba(255, 107, 0, 0.15);
+            border: 1px solid rgba(255, 107, 0, 0.4);
             color: var(--orange-light);
             font-size: 0.9rem;
             font-weight: 600;
@@ -104,11 +103,11 @@
         }
 
         .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
             font-weight: 800;
             line-height: 1.25;
             margin-bottom: 1.2rem;
-            max-width: 820px;
+            max-width: 800px;
             color: var(--white-pure);
         }
 
@@ -120,12 +119,11 @@
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             max-width: 600px;
-            margin-bottom: 2.4rem;
+            margin-bottom: 2.2rem;
         }
 
-        /* Rotating Neon Border Buttons */
         .cta-group {
             display: flex;
             flex-wrap: wrap;
@@ -148,7 +146,6 @@
             transform: translateY(-3px) scale(1.02);
         }
 
-        /* Rotating light layer */
         .glow-btn-wrap::before {
             content: "";
             position: absolute;
@@ -170,13 +167,12 @@
             z-index: 0;
         }
 
-        /* Outer soft glow when touched/hovered */
         .glow-btn-wrap::after {
             content: "";
             position: absolute;
             inset: 0;
             border-radius: 14px;
-            box-shadow: 0 0 22px rgba(255, 107, 0, 0.7);
+            box-shadow: 0 0 22px rgba(255, 107, 0, 0.75);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
@@ -218,19 +214,18 @@
         .btn-outline {
             background: #141210;
             color: var(--white-pure);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
-        /* Services Section */
         .section {
-            padding: 4rem 6%;
+            padding: 3.5rem 6%;
             max-width: 1200px;
             margin: 0 auto;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2.8rem;
         }
 
         .section-header h2 {
@@ -265,7 +260,7 @@
         .card:hover {
             transform: translateY(-6px);
             border-color: var(--orange-main);
-            box-shadow: 0 12px 30px rgba(255, 107, 0, 0.15);
+            box-shadow: 0 12px 30px rgba(255, 107, 0, 0.18);
         }
 
         .icon-box {
@@ -273,7 +268,7 @@
             height: 60px;
             border-radius: 16px;
             background: linear-gradient(135deg, rgba(255, 107, 0, 0.25), rgba(255, 255, 255, 0.12));
-            border: 1px solid rgba(255, 107, 0, 0.45);
+            border: 1px solid rgba(255, 107, 0, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -302,10 +297,9 @@
             font-size: 0.98rem;
         }
 
-        /* Contact Box */
         .contact-box {
-            background: linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(255, 255, 255, 0.05));
-            border: 1px solid rgba(255, 107, 0, 0.3);
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.16), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 107, 0, 0.35);
             border-radius: 26px;
             padding: 3.2rem 2rem;
             text-align: center;
@@ -324,7 +318,6 @@
             margin: 0 auto 2rem;
         }
 
-        /* Footer */
         footer {
             text-align: center;
             padding: 2rem 6%;
@@ -346,3 +339,10 @@
     <nav>
         <a href="#" class="logo">KEBRON.DEV</a>
         <ul class="nav-links">
+            <li><a href="#services">አገልግሎቶች</a></li>
+            <li><a href="#contact">ያግኙን</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">✨ ለሥራ ዝግጁ ነኝ</div>
